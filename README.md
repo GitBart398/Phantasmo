@@ -40,3 +40,7 @@ cuda_conv_split.cu:
   
   Contains the code used to get the MDP of complicated free qt-differentials with 4 active inputs and 3 fixed outputs.
   Outputs its results to a file named "number_4in_3out.txt"
+
+
+The files "fft.hpp", "walsh_hadamard_transform.hpp", and "xor_convolution.hpp" are used for conv_1out.cpp.
+Source: https://github.com/sotanishy/cp-library-cpp/tree/1175ff88cf60d3ef46712d87589c47726eaa3458/convolution
