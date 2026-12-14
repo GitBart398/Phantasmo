@@ -28,7 +28,7 @@ void cpu_fwht(std::vector<T>& a) {
     }
 }
 
-// --- KERNEL 1: In-place FWHT voor A en B (Grid-Stride) ---
+// --- KERNEL 1: In-place FWHT for A and B (Grid-Stride) ---
 __global__ void fwhtInPlaceKernel(double* d_data, int num_blocks_launched) {
     cg::grid_group grid = cg::this_grid();
 
@@ -59,7 +59,6 @@ __global__ void multiply4WayAndFinalFwhtKernel(const double* d_A_fwht,
                                                int num_blocks_launched) {
     cg::grid_group grid = cg::this_grid();
     
-    // Herstelde shared memory declaratie om parser-fouten te voorkomen
     __shared__ double s_data[BLOCK_SIZE]; 
 
     long long base_tid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
@@ -262,7 +261,7 @@ void runLoopsForKBatch(int in4_start, int in4_end,
             third_cor = actual_out;
             h_in2[first_cor << 16 | second_cor << 8 | third_cor] = (DDTPower[in2][actual_out]);
         }
-        cudaMemcpy(d_in2, h_in2.data(), array_bytes, cudaMemcpyHostToDevice); // HIER EERST NOG BERKENING DOEN VOOR WAT d_A = d_in2 uberhaupt is
+        cudaMemcpy(d_in2, h_in2.data(), array_bytes, cudaMemcpyHostToDevice);
         cudaLaunchCooperativeKernel((void*)fwhtInPlaceKernel, total_blocks_A, threadsPerBlock, argsA);
 
         for (int in3 = 1; in3<256; in3++) {
@@ -403,7 +402,7 @@ int main(int argc, char *argv[]) {
 
     size_t array_bytes = N_ELEMENTS * sizeof(double);
 
-    std::cout << "Alloceren van gigantische CPU-host buffers (Pinned Memory)..." << std::endl;
+    std::cout << "Allocating CPU-host buffers (Pinned Memory)..." << std::endl;
     double *h_fwht_in4_precompute;
     cudaMallocHost(&h_fwht_in4_precompute, 256 * array_bytes);
 
